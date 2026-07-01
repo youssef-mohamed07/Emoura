@@ -151,6 +151,23 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [phoneError, setPhoneError] = useState("");
 
+  // AddPaymentInfo once when the customer picks a payment method
+  const paymentTrackedRef = useRef(false);
+  useEffect(() => {
+    if (paymentTrackedRef.current || !items.length || !form.payment) return;
+    paymentTrackedRef.current = true;
+    const value = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+    track({
+      eventName: "AddPaymentInfo",
+      customData: {
+        currency: "EGP",
+        value,
+        content_type: "product",
+        content_ids: items.map((item) => String(item.id)),
+      },
+    });
+  }, [items, form.payment]);
+
   const set = <K extends keyof CheckoutForm>(
     key: K,
     value: CheckoutForm[K]

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { EMAIL, PHONE, WHATSAPP } from "@/lib/data";
 import { waLink } from "@/lib/utils";
+import { track } from "@/lib/track";
 import Input from "@/components/Input";
 import { useStore } from "@/components/StoreProvider";
 
@@ -115,6 +116,18 @@ export default function ContactPage() {
               target="_blank"
               rel="noopener noreferrer"
               aria-disabled={!form.message.trim()}
+              onClick={() => {
+                if (!form.message.trim()) return;
+                const [firstName, ...rest] = form.name.trim().split(/\s+/);
+                track({
+                  eventName: "Contact",
+                  userData: {
+                    ph: form.phone || undefined,
+                    fn: firstName || undefined,
+                    ln: rest.join(" ") || undefined,
+                  },
+                });
+              }}
               className={`mt-2 rounded-full bg-rosebrand px-6 py-3.5 text-center text-sm font-black text-white shadow-soft transition hover:bg-rosedark sm:py-4 sm:text-base ${
                 !form.message.trim() ? "pointer-events-none opacity-40" : ""
               }`}
