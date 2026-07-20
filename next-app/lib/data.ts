@@ -21,9 +21,9 @@ export const products: Product[] = [
   {
     id: 19,
     name: { ar: "بادي بيرفيوم أويل Emoura", en: "Emoura Body Perfume Oil" },
-    price: 249,
-    oldPrice: 350,
-    discount: 29,
+    price: 350,
+    oldPrice: 450,
+    discount: 22,
     category: "body-care",
     img: "/assets/body-perfume-1.jpeg",
     images: [
