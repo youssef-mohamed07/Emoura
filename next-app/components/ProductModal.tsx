@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import {
   categoryName,
   currency,
+  productDescription,
   productName,
 } from "@/lib/utils";
 import { track } from "@/lib/track";
@@ -77,7 +78,11 @@ function ModalBody({ product, close }: { product: Product; close: () => void }) 
             />
           </div>
           {gallery.length > 1 && (
-            <div className="mt-3 grid grid-cols-3 gap-2 sm:mt-4">
+            <div
+              className={`mt-3 grid gap-2 sm:mt-4 ${
+                gallery.length === 4 ? "grid-cols-4" : "grid-cols-3"
+              }`}
+            >
               {gallery.map((image, index) => (
                 <button
                   key={image}
@@ -144,8 +149,8 @@ function ModalBody({ product, close }: { product: Product; close: () => void }) 
               {product.discount}% {t.discount}
             </span>
           </div>
-          <p className="mt-4 text-sm leading-7 text-stone-600 sm:mt-5 sm:text-base sm:leading-8">
-            {t.productDescription}
+          <p className="mt-4 whitespace-pre-line text-sm leading-7 text-stone-600 sm:mt-5 sm:text-base sm:leading-8">
+            {productDescription(product, lang, t.productDescription)}
           </p>
           <div className="mt-5 flex items-center gap-3 sm:mt-6">
             <span className="font-black text-rosedark">{t.quantity}</span>

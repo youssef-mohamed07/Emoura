@@ -2,7 +2,12 @@ export type Lang = "ar" | "en";
 
 export type LocalizedText = { ar: string; en: string };
 
-export type CategoryKey = "nail-care" | "lip-care" | "lash-care" | "offers";
+export type CategoryKey =
+  | "nail-care"
+  | "lip-care"
+  | "lash-care"
+  | "body-care"
+  | "offers";
 
 export interface Product {
   id: number;
@@ -14,6 +19,8 @@ export interface Product {
   img: string;
   images?: string[];
   rating: number;
+  /** Optional product-specific description. Falls back to the generic i18n copy. */
+  description?: LocalizedText;
 }
 
 export interface Category {

@@ -12,6 +12,12 @@ export const categoryName = (key: CategoryKey | string, lang: Lang = "ar"): stri
 export const productName = (product: Pick<Product, "name"> | undefined, lang: Lang = "ar"): string =>
   product?.name?.[lang] || product?.name?.ar || "";
 
+export const productDescription = (
+  product: Pick<Product, "description"> | undefined,
+  lang: Lang,
+  fallback: string
+): string => product?.description?.[lang] || product?.description?.ar || fallback;
+
 export const productMainImage = (product: Pick<Product, "img" | "images"> | undefined): string =>
   product?.images?.[0] || product?.img || "";
 

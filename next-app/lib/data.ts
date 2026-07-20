@@ -18,12 +18,33 @@ export const products: Product[] = [
   { id: 16, name: { ar: "عرض ليب أويل + سيروم الأظافر", en: "Lip Oil + Nail Serum Offer" }, price: 250, oldPrice: 400, discount: 38, category: "offers", img: "/assets/offer-lip-nail-250.jpeg", rating: 5 },
   { id: 17, name: { ar: "مجموعة العناية المتكاملة", en: "Complete Care Set" }, price: 499, oldPrice: 700, discount: 29, category: "offers", img: "/assets/offer-care-set-499.jpeg", rating: 5 },
   { id: 18, name: { ar: "عرض 2 Nail Oil", en: "2 Nail Oil Offer" }, price: 299, oldPrice: 400, discount: 25, category: "offers", img: "/assets/offer-2-nail-oil-299.jpeg", rating: 5 },
+  {
+    id: 19,
+    name: { ar: "بادي بيرفيوم أويل Emoura", en: "Emoura Body Perfume Oil" },
+    price: 249,
+    oldPrice: 350,
+    discount: 29,
+    category: "body-care",
+    img: "/assets/body-perfume-1.jpeg",
+    images: [
+      "/assets/body-perfume-1.jpeg",
+      "/assets/body-perfume-2.jpeg",
+      "/assets/body-perfume-3.jpeg",
+      "/assets/body-perfume-4.jpeg",
+    ],
+    rating: 5,
+    description: {
+      ar: "مزيج فاخر من الزيوت الطبيعية المغذية والعطر طويل الثبات، صُمم لترطيب البشرة بعمق مع تركها معطرة برائحة راقية تدوم لساعات. تركيبته الخفيفة سريعة الامتصاص تمنح البشرة ملمسًا حريريًا ناعمًا دون أي إحساس دهني، لتمنحك إشراقة صحية ولمعانًا طبيعيًا.\n\nغني بـ: زيت الجوجوبا • زيت اللوز الحلو • زيت الأرغان • فيتامين E • زيت سكوالان نباتي • زيت بذور العنب\n\nمتاح جميع البيرفيومز — اختاري عطرك المفضل.",
+      en: "A luxurious blend of nourishing natural oils and long-lasting fragrance, designed to deeply moisturize the skin while leaving it delicately scented for hours. Its light, fast-absorbing formula gives skin a silky soft feel with no greasy residue, for a healthy glow and natural radiance.\n\nRich in: Jojoba oil • Sweet almond oil • Argan oil • Vitamin E • Plant-based squalane • Grapeseed oil\n\nAll perfume scents available — choose your favorite fragrance.",
+    },
+  },
 ];
 
 export const categories: Category[] = [
   { key: "nail-care", label: { ar: "العناية بالأظافر واليدين", en: "Nail & Hand Care" }, img: "/assets/nail-serum-1.jpeg" },
   { key: "lip-care", label: { ar: "العناية بالشفايف", en: "Lip Care" }, img: "/assets/lip-oil-1.jpeg" },
   { key: "lash-care", label: { ar: "العناية بالرموش", en: "Lash Care" }, img: "/assets/lash-serum-1.jpeg" },
+  { key: "body-care", label: { ar: "العناية بالجسم", en: "Body Care" }, img: "/assets/body-perfume-1.jpeg" },
   { key: "offers", label: { ar: "عروض وأوفرز", en: "Offers" }, img: "/assets/offer-499-new.jpeg" },
 ];
 
