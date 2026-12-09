@@ -11,6 +11,7 @@ import {
 } from "@/lib/utils";
 import { track } from "@/lib/track";
 import type { Product } from "@/lib/types";
+import { CloseIcon, HeartIcon } from "./Icons";
 import { useStore } from "./StoreProvider";
 import { useUI } from "./UIProvider";
 import Stars from "./Stars";
@@ -66,8 +67,17 @@ function ModalBody({ product, close }: { product: Product; close: () => void }) 
         onClick={(event) => event.stopPropagation()}
         className="grid max-h-[95vh] w-full max-w-5xl overflow-y-auto rounded-xl bg-white shadow-soft sm:rounded-2xl lg:grid-cols-2 lg:max-h-[90vh]"
       >
-        <div className="bg-rosepale p-4 sm:p-6 lg:p-8">
-          <div className="relative mx-auto h-64 w-full overflow-hidden rounded-xl xs:h-72 sm:h-[420px] sm:rounded-2xl">
+        <div className="relative bg-rosepale p-4 sm:p-6 lg:p-8">
+          <button
+            type="button"
+            onClick={close}
+            aria-label={t.close}
+            className="absolute end-3 top-3 z-10 grid h-10 w-10 place-items-center rounded-full bg-white text-rosedark shadow-sm transition hover:bg-rosebrand hover:text-white"
+          >
+            <CloseIcon />
+          </button>
+          {/* On phones the photo is height-capped so price + buttons stay in view */}
+          <div className="relative mx-auto aspect-[3/4] h-[44vh] max-w-full overflow-hidden rounded-2xl bg-white sm:h-auto sm:w-full sm:max-w-md">
             <Image
               src={activeImage}
               alt={productName(product, lang)}
@@ -79,16 +89,14 @@ function ModalBody({ product, close }: { product: Product; close: () => void }) 
           </div>
           {gallery.length > 1 && (
             <div
-              className={`mt-3 grid gap-2 sm:mt-4 ${
-                gallery.length === 4 ? "grid-cols-4" : "grid-cols-3"
-              }`}
+              className="mt-3 flex justify-center gap-2 sm:mt-4"
             >
               {gallery.map((image, index) => (
                 <button
                   key={image}
                   type="button"
                   onClick={() => setActiveImage(image)}
-                  className={`relative h-16 overflow-hidden rounded-lg border-2 transition sm:h-20 ${
+                  className={`relative h-14 w-14 overflow-hidden rounded-xl border-2 transition sm:h-20 sm:w-20 ${
                     activeImage === image
                       ? "border-rosebrand"
                       : "border-transparent hover:border-roselight"
@@ -108,29 +116,23 @@ function ModalBody({ product, close }: { product: Product; close: () => void }) 
           )}
         </div>
         <div className="p-4 sm:p-6 lg:p-8">
-          <div className="mb-4 flex items-center justify-between gap-3 sm:mb-5">
+          <div className="flex items-center justify-between gap-3">
+            <div className="text-xs font-black text-rosebrand sm:text-sm">
+              {categoryName(product.category, lang)}
+            </div>
             <button
               type="button"
               onClick={() => toggleFavorite(product.id)}
               aria-pressed={fav}
               aria-label={fav ? t.favRemoved : t.favAdded}
-              className={`grid h-10 w-10 place-items-center rounded-full text-lg sm:h-11 sm:w-11 sm:text-xl ${
+              className={`grid h-10 w-10 shrink-0 place-items-center rounded-full transition sm:h-11 sm:w-11 ${
                 fav
                   ? "bg-rosebrand text-white"
-                  : "bg-roselight text-rosedark"
+                  : "bg-roselight text-rosedark hover:bg-rosebrand/20"
               }`}
             >
-              {fav ? "♥" : "♡"}
+              <HeartIcon filled={fav} />
             </button>
-            <button
-              onClick={close}
-              className="rounded-full bg-roselight px-4 py-2 text-sm font-black text-rosedark hover:bg-rosebrand hover:text-white"
-            >
-              {t.close}
-            </button>
-          </div>
-          <div className="text-xs font-black text-rosebrand sm:text-sm">
-            {categoryName(product.category, lang)}
           </div>
           <h2 className="mt-2 text-2xl font-bold text-rosedark sm:text-3xl lg:text-4xl">
             {productName(product, lang)}
@@ -199,14 +201,14 @@ function ModalBody({ product, close }: { product: Product; close: () => void }) 
               {t.buyNow}
             </button>
           </div>
-          <div className="mt-5 grid grid-cols-1 gap-2 text-xs font-black text-rosedark xs:grid-cols-3 sm:mt-6 sm:text-sm">
-            <span className="rounded-lg bg-rosepale p-3 text-center">
+          <div className="mt-5 grid grid-cols-3 gap-2 text-[11px] font-black text-rosedark sm:mt-6 sm:text-sm">
+            <span className="rounded-xl bg-rosepale px-2 py-3 text-center">
               {t.trust1}
             </span>
-            <span className="rounded-lg bg-rosepale p-3 text-center">
+            <span className="rounded-xl bg-rosepale px-2 py-3 text-center">
               {t.trust2}
             </span>
-            <span className="rounded-lg bg-rosepale p-3 text-center">
+            <span className="rounded-xl bg-rosepale px-2 py-3 text-center">
               {t.trust3}
             </span>
           </div>

@@ -27,4 +27,4 @@ The dev server starts on http://localhost:3000.
 
 ## Deploy
 
-Works on Vercel out of the box. Set the env vars from `next-app/.env.example` in the project settings.
+Live on Vercel at https://emoura.vercel.app — pushing to `main` deploys to production. Env vars from `next-app/.env.example` are set in the Vercel project settings.

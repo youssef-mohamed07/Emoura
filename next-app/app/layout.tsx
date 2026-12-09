@@ -11,7 +11,7 @@ import ProductModal from "@/components/ProductModal";
 import MetaPixel from "@/components/MetaPixel";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://emoura.example"),
+  metadataBase: new URL("https://emoura.vercel.app"),
   title: "Emoura | منتجات عناية طبيعية",
   description:
     "Emoura - منتجات عناية طبيعية 100٪ مناسبة لجميع الفئات العمرية، توصيل لكل محافظات مصر.",
@@ -63,7 +63,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Cormorant+Garamond:wght@600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Cormorant+Garamond:wght@600;700&family=Noto+Naskh+Arabic:wght@600;700&display=swap"
           rel="stylesheet"
         />
       </head>

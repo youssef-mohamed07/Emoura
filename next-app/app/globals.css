@@ -13,25 +13,22 @@
   }
   body {
     font-family: "Cairo", sans-serif;
-    background: linear-gradient(
-        135deg,
-        rgba(255, 250, 242, 0.94),
-        rgba(248, 239, 228, 0.88) 55%,
-        rgba(214, 177, 95, 0.3)
+    /* Calm warm canvas: two soft glows at the top instead of a busy photo */
+    background-color: #fcf7f0;
+    background-image: radial-gradient(
+        60rem 38rem at 100% -8%,
+        rgba(214, 177, 95, 0.18),
+        transparent 62%
       ),
-      url("/assets/hero-background.jpeg");
-    background-size: cover;
-    background-attachment: fixed;
-    background-position: center;
+      radial-gradient(
+        48rem 34rem at -12% 28rem,
+        rgba(199, 154, 131, 0.14),
+        transparent 60%
+      );
+    background-repeat: no-repeat;
     color: #3b2a24;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-  /* iOS / mobile: fixed attachment is buggy and expensive */
-  @media (max-width: 768px) {
-    body {
-      background-attachment: scroll;
-    }
   }
   img,
   picture,
@@ -59,7 +56,9 @@
   h2,
   h3,
   .display-font {
-    font-family: "Cormorant Garamond", serif;
+    /* Latin glyphs use Cormorant; Arabic glyphs fall through to Noto Naskh
+       so headings look the same on iPhone, Android and Windows */
+    font-family: "Cormorant Garamond", "Noto Naskh Arabic", serif;
   }
   :focus-visible {
     outline: 2px solid #a9783d;
@@ -82,22 +81,6 @@
   }
   .page {
     animation: fadePage 0.35s ease both;
-  }
-}
-
-.product-card .actions {
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.3s, transform 0.3s;
-}
-.product-card:hover .actions {
-  opacity: 1;
-  transform: translateY(0);
-}
-@media (hover: none), (max-width: 1024px) {
-  .product-card .actions {
-    opacity: 1;
-    transform: none;
   }
 }
 

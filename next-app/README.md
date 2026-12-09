@@ -1,13 +1,14 @@
 # Emoura · Next.js
 
-E-commerce site for Emoura natural beauty products. Built with Next.js 14 (App Router), TypeScript, and Tailwind CSS.
+E-commerce site for Emoura natural beauty products. Built with Next.js 16 (App Router), TypeScript, and Tailwind CSS.
 
 ## Stack
 
-- Next.js 14 (App Router, server components by default)
+- Next.js 16 (App Router)
 - React 18, TypeScript
 - Tailwind CSS
 - nodemailer for order email notifications
+- Meta Pixel + Conversions API (`/api/meta-event`)
 
 ## Run locally
 
@@ -28,6 +29,7 @@ The dev server starts on http://localhost:3000.
 - `/checkout` – order form (validates Egyptian phone)
 - `/success` – order confirmation
 - `POST /api/send-order` – sends order email via Gmail SMTP
+- `POST /api/meta-event` – forwards tracking events to the Meta Conversions API
 
 ## State
 
@@ -37,6 +39,6 @@ The dev server starts on http://localhost:3000.
 
 ## Deploy
 
-The app works on Vercel out of the box. Set the env vars from `.env.example` in the project settings.
+Deployed on Vercel (project root: `next-app`) at https://emoura.vercel.app. Every push to `main` goes live; other branches get a preview URL. Env vars from `.env.example` are set in the Vercel project settings.
 
-For Netlify, use `@netlify/plugin-nextjs`.
+`npm run typecheck` checks types; `npm run build` is what Vercel runs.

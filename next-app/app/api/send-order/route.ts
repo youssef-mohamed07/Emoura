@@ -1,10 +1,17 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
-import { ORDER_NOTIFICATION_EMAIL } from "@/lib/data";
-import { sendCapiEvents, type MetaServerEvent } from "@/lib/meta";
-import { hashSha256, normalizeEgPhone } from "@/lib/meta";
+import {
+  hashSha256,
+  normalizeEgPhone,
+  sendCapiEvents,
+  type MetaServerEvent,
+} from "@/lib/meta";
 
 export const runtime = "nodejs";
+
+// Used only when the ORDER_NOTIFICATION_EMAIL env var is not set.
+// Kept here (server-only) so it never ships in a client bundle.
+const FALLBACK_ORDER_EMAIL = "Omarsokar200f4@gmail.com";
 
 type Lang = "ar" | "en";
 
@@ -245,7 +252,7 @@ export async function POST(request: Request) {
     const recipients =
       envRecipients.length > 0
         ? envRecipients
-        : parseRecipients(ORDER_NOTIFICATION_EMAIL);
+        : parseRecipients(FALLBACK_ORDER_EMAIL);
 
     if (!order?.number) {
       return NextResponse.json({ error: "Invalid payload" }, { status: 400 });

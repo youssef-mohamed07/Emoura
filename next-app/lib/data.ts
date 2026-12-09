@@ -3,9 +3,6 @@ import type { Category, Product } from "./types";
 export const WHATSAPP = "201062441875";
 export const EMAIL = "emabhf566@gmail.com";
 export const PHONE = "01062441875";
-// Owner email that receives new orders. Override via ORDER_NOTIFICATION_EMAIL env var.
-export const ORDER_NOTIFICATION_EMAIL =
-  process.env.ORDER_NOTIFICATION_EMAIL || "Omarsokar200f4@gmail.com";
 
 export const products: Product[] = [
   { id: 1, name: { ar: "بوكس العيد للعناية الكاملة", en: "Eid Full Care Box" }, price: 499, oldPrice: 700, discount: 29, category: "offers", img: "/assets/offer-499-new.jpeg", rating: 5 },
@@ -17,7 +14,7 @@ export const products: Product[] = [
   { id: 15, name: { ar: "عرض سيروم الرموش + ليب أويل", en: "Lash Serum + Lip Oil Offer" }, price: 299, oldPrice: 500, discount: 40, category: "offers", img: "/assets/offer-lash-lip-299.jpeg", rating: 5 },
   { id: 16, name: { ar: "عرض ليب أويل + سيروم الأظافر", en: "Lip Oil + Nail Serum Offer" }, price: 250, oldPrice: 400, discount: 38, category: "offers", img: "/assets/offer-lip-nail-250.jpeg", rating: 5 },
   { id: 17, name: { ar: "مجموعة العناية المتكاملة", en: "Complete Care Set" }, price: 499, oldPrice: 700, discount: 29, category: "offers", img: "/assets/offer-care-set-499.jpeg", rating: 5 },
-  { id: 18, name: { ar: "عرض 2 Nail Oil", en: "2 Nail Oil Offer" }, price: 299, oldPrice: 400, discount: 25, category: "offers", img: "/assets/offer-2-nail-oil-299.jpeg", rating: 5 },
+  { id: 18, name: { ar: "عرض 2 نيل أويل", en: "2 Nail Oil Offer" }, price: 299, oldPrice: 400, discount: 25, category: "offers", img: "/assets/offer-2-nail-oil-299.jpeg", rating: 5 },
   {
     id: 19,
     name: { ar: "بادي بيرفيوم أويل Emoura", en: "Emoura Body Perfume Oil" },

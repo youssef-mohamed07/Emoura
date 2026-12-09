@@ -9,6 +9,7 @@ import type { CategoryKey } from "@/lib/types";
 import Categories from "./Categories";
 import ProductCard from "./ProductCard";
 import { useStore } from "./StoreProvider";
+import { useUI } from "./UIProvider";
 import Ticker from "./Ticker";
 import TrustStrip from "./TrustStrip";
 
@@ -27,10 +28,10 @@ function Chip({
   return (
     <button
       onClick={onClick}
-      className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-extrabold transition ${
+      className={`h-10 whitespace-nowrap rounded-full px-4 text-sm font-extrabold transition ${
         active
-          ? "bg-rosebrand text-white"
-          : "bg-white text-rosedark hover:bg-roselight"
+          ? "bg-rosebrand text-white shadow-sm"
+          : "border border-roselight bg-white text-rosedark hover:border-rosebrand/40"
       }`}
     >
       {children}
@@ -40,6 +41,7 @@ function Chip({
 
 export default function HomeShop() {
   const { lang, t } = useStore();
+  const { setSelectedProduct } = useUI();
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("featured");
 
@@ -77,8 +79,7 @@ export default function HomeShop() {
   return (
     <main className="page pt-16 sm:pt-20">
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,250,242,.90),rgba(248,239,228,.78)_55%,rgba(214,177,95,.38))]" />
-        <div className="relative mx-auto grid min-h-[calc(100vh-64px)] max-w-7xl items-center gap-8 px-4 py-8 sm:min-h-[calc(100vh-80px)] sm:gap-12 sm:px-6 sm:py-12 lg:grid-cols-[1.05fr_.95fr] lg:px-8">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-10 sm:gap-12 sm:px-6 sm:py-14 lg:min-h-[calc(100vh-80px)] lg:grid-cols-[1.1fr_.9fr] lg:px-8">
           <div className="max-w-2xl">
             <span className="mb-4 inline-flex rounded-full border border-gold/40 bg-white/70 px-3 py-1.5 text-xs font-extrabold text-rosebrand sm:mb-5 sm:px-4 sm:py-2 sm:text-sm">
               {t.heroBadge}
@@ -126,25 +127,28 @@ export default function HomeShop() {
               ))}
             </div>
           </div>
-          <div className="relative mx-auto w-full max-w-lg">
-            <div className="absolute end-3 top-4 z-10 animate-float rounded-full bg-gold px-3 py-2 text-xs font-black text-rosedark shadow-gold sm:end-4 sm:top-6 sm:px-5 sm:py-3 sm:text-sm">
+          <div className="relative mx-auto w-full max-w-[380px]">
+            <div className="absolute -end-2 -top-3 z-10 animate-float rounded-full bg-gold px-3 py-2 text-xs font-black text-rosedark shadow-gold sm:-end-4 sm:px-5 sm:py-3 sm:text-sm">
               {t.heroOffer}
             </div>
-            <div className="relative overflow-hidden rounded-[1.5rem] border border-white bg-white/80 p-3 shadow-soft sm:rounded-[2rem] sm:p-5">
-              <div className="absolute inset-y-0 end-0 w-16 animate-shine bg-white/40 blur-xl" />
-              <div className="relative mx-auto h-[260px] w-full overflow-hidden rounded-[1.25rem] xs:h-[300px] sm:h-[360px] sm:rounded-[1.5rem]">
+            <button
+              type="button"
+              onClick={() => setSelectedProduct(heroProduct)}
+              className="group relative block w-full overflow-hidden rounded-[1.75rem] border border-white bg-white/80 p-3 text-start shadow-soft transition hover:-translate-y-1 sm:p-4"
+            >
+              <div className="relative aspect-[2/3] w-full overflow-hidden rounded-[1.25rem]">
                 <Image
                   src={heroProduct.img}
                   alt={productName(heroProduct, lang)}
                   fill
                   sizes="(max-width: 1024px) 90vw, 500px"
-                  className="object-cover"
+                  className="object-cover transition duration-700 group-hover:scale-[1.03]"
                   priority
                   loading="eager"
                   fetchPriority="high"
                 />
               </div>
-              <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-rosepale p-3 sm:mt-4 sm:p-4">
+              <div className="mt-3 flex items-center justify-between gap-3 rounded-2xl bg-rosepale p-3 sm:p-4">
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm font-extrabold text-rosedark">
                     {productName(heroProduct, lang)}
@@ -157,7 +161,7 @@ export default function HomeShop() {
                   {currency(heroProduct.price, lang)}
                 </div>
               </div>
-            </div>
+            </button>
           </div>
         </div>
       </section>
@@ -170,7 +174,7 @@ export default function HomeShop() {
         <div className="mb-6 flex flex-col gap-4 sm:mb-8 sm:gap-5 md:flex-row md:items-end md:justify-between">
           <div>
             <span className="text-xs font-black text-rosebrand sm:text-sm">
-              Shop Emoura
+              {t.productsEyebrow}
             </span>
             <h2 className="mt-2 text-3xl font-bold text-rosedark sm:text-5xl">
               {t.products}
@@ -194,7 +198,7 @@ export default function HomeShop() {
             <select
               value={sort}
               onChange={(event) => setSort(event.target.value as Sort)}
-              className="rounded-full border border-roselight bg-white px-4 py-3 text-sm font-bold text-rosedark outline-none focus:border-rosebrand"
+              className="h-10 rounded-full border border-roselight bg-white px-4 text-sm font-bold text-rosedark outline-none focus:border-rosebrand sm:w-44"
               aria-label="Sort"
             >
               <option value="featured">{t.featured}</option>

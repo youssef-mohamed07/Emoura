@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import BrandLogo from "./BrandLogo";
+import { BagIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon } from "./Icons";
 import { useStore } from "./StoreProvider";
 import { useUI } from "./UIProvider";
 
@@ -67,7 +68,7 @@ export default function Navbar() {
         <div className="flex items-center gap-1.5 sm:gap-2">
           <button
             onClick={() => setLang(lang === "ar" ? "en" : "ar")}
-            className="hidden rounded-full bg-white px-3 py-2 text-xs font-black text-rosedark shadow-sm hover:bg-roselight sm:inline"
+            className="hidden h-11 rounded-full bg-white px-3.5 text-xs font-black text-rosedark shadow-sm hover:bg-roselight sm:inline-grid sm:place-items-center"
             aria-label={`Switch to ${t.language === "EN" ? "English" : "Arabic"}`}
           >
             {t.language}
@@ -75,16 +76,16 @@ export default function Navbar() {
           <button
             aria-label={t.search}
             onClick={openSearch}
-            className="grid h-10 w-10 place-items-center rounded-full bg-white text-lg font-bold text-rosedark shadow-sm transition hover:bg-roselight sm:h-11 sm:w-11 sm:text-xl"
+            className="grid h-10 w-10 place-items-center rounded-full bg-white text-rosedark shadow-sm transition hover:bg-roselight sm:h-11 sm:w-11"
           >
-            ⌕
+            <SearchIcon />
           </button>
           <button
             onClick={() => navTo("/favorites")}
-            className="relative grid h-10 w-10 place-items-center rounded-full bg-white text-lg font-bold text-rosedark shadow-sm transition hover:bg-roselight sm:h-11 sm:w-11 sm:text-xl"
+            className="relative grid h-10 w-10 place-items-center rounded-full bg-white text-rosedark shadow-sm transition hover:bg-roselight sm:h-11 sm:w-11"
             aria-label={t.favorites}
           >
-            ♡
+            <HeartIcon filled={favorites.length > 0} />
             {favorites.length > 0 && (
               <span className="absolute -end-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-rosebrand px-1 text-[10px] font-black text-white">
                 {favorites.length}
@@ -93,11 +94,11 @@ export default function Navbar() {
           </button>
           <button
             onClick={openCart}
-            className="relative rounded-full bg-rosebrand px-3 py-2.5 text-sm font-extrabold text-white shadow-soft transition hover:bg-rosedark sm:px-4 sm:py-3"
+            className="relative flex h-10 items-center gap-2 rounded-full bg-rosebrand px-3 text-sm font-extrabold text-white shadow-soft transition hover:bg-rosedark sm:h-11 sm:px-5"
             aria-label={`${t.cart} (${cartCount})`}
           >
+            <BagIcon />
             <span className="hidden sm:inline">{t.cart}</span>
-            <span className="sm:hidden">🛒</span>
             {cartCount > 0 && (
               <span className="absolute -end-2 -top-2 grid h-5 min-w-5 place-items-center rounded-full bg-gold px-1 text-[10px] font-black text-rosedark sm:h-6 sm:min-w-6 sm:text-xs">
                 {cartCount}
@@ -106,16 +107,16 @@ export default function Navbar() {
           </button>
           <button
             onClick={() => setMobileOpen((value) => !value)}
-            className="grid h-10 w-10 place-items-center rounded-full bg-white text-lg shadow-sm md:hidden"
+            className="grid h-10 w-10 place-items-center rounded-full bg-white text-rosedark shadow-sm md:hidden"
             aria-label="Menu"
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? "✕" : "☰"}
+            {mobileOpen ? <CloseIcon /> : <MenuIcon />}
           </button>
         </div>
       </nav>
       {mobileOpen && (
-        <div className="border-t border-roselight bg-white/95 px-4 pb-5 pt-3 md:hidden">
+        <div className="border-t border-roselight bg-cream/95 px-4 pb-5 pt-3 shadow-soft md:hidden">
           <div className="flex flex-col gap-2">
             {links.map(([href, label]) => (
               <button

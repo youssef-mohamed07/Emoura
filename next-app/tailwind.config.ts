@@ -27,7 +27,7 @@ const config: Config = {
         ink: "#3b2a24",
       },
       fontFamily: {
-        display: ['"Cormorant Garamond"', "serif"],
+        display: ['"Cormorant Garamond"', '"Noto Naskh Arabic"', "serif"],
         body: ['"Cairo"', "sans-serif"],
       },
       boxShadow: {

@@ -26,14 +26,15 @@ export default function Categories({ setFilter }: CategoriesProps) {
       <div className="mb-6 flex items-end justify-between sm:mb-8">
         <div>
           <span className="text-xs font-black text-rosebrand sm:text-sm">
-            Categories
+            {t.categoriesEyebrow}
           </span>
           <h2 className="mt-2 text-3xl font-bold text-rosedark sm:text-5xl">
             {t.categoriesTitle}
           </h2>
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+      {/* Swipeable row on phones/tablets, one even row of five on desktop */}
+      <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 hide-scroll sm:-mx-6 sm:gap-4 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0 lg:pb-0">
         {categories.map((cat) => (
           <button
             key={cat.key}
@@ -42,19 +43,20 @@ export default function Categories({ setFilter }: CategoriesProps) {
               setFilter(cat.key);
               scrollToProducts();
             }}
-            className="group relative h-44 overflow-hidden rounded-lg bg-roselight text-start shadow-sm transition hover:-translate-y-1 hover:shadow-soft xs:h-52 sm:h-64"
+            className="group relative aspect-[3/4] w-[42%] shrink-0 snap-start overflow-hidden rounded-2xl bg-roselight text-start shadow-sm transition hover:-translate-y-1 hover:shadow-soft sm:w-[30%] lg:w-auto"
           >
             <Image
               src={cat.img}
               alt={categoryName(cat.key, lang)}
               fill
-              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+              sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 20vw"
               className="object-cover transition duration-500 group-hover:scale-105"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-rosedark/80 via-rosebrand/[.18] to-white/10" />
-            <div className="absolute inset-x-4 top-4 h-px bg-gradient-to-l from-white/70 to-transparent" />
-            <div className="absolute bottom-3 end-3 start-3 text-sm font-black text-white sm:bottom-4 sm:end-4 sm:start-4 sm:text-lg">
-              {categoryName(cat.key, lang)}
+            <div className="absolute inset-0 bg-gradient-to-t from-rosedark/85 via-rosedark/10 to-transparent" />
+            <div className="absolute bottom-3 end-3 start-3 text-white sm:bottom-4 sm:end-4 sm:start-4">
+              <div className="text-sm font-black leading-6 sm:text-base">
+                {categoryName(cat.key, lang)}
+              </div>
             </div>
           </button>
         ))}
