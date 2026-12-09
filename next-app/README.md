@@ -39,6 +39,6 @@ The dev server starts on http://localhost:3000.
 
 ## Deploy
 
-Deployed on Vercel (project root: `next-app`) at https://emoura.vercel.app. Every push to `main` goes live; other branches get a preview URL. Env vars from `.env.example` are set in the Vercel project settings.
+Deployed on Vercel (project `emoura`, root directory `next-app`) at https://emouraa.com. Every push to `main` goes live; other branches get a preview URL. Env vars from `.env.example` are set in the Vercel project settings.
 
 `npm run typecheck` checks types; `npm run build` is what Vercel runs.

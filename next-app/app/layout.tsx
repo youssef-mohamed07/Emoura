@@ -11,7 +11,7 @@ import ProductModal from "@/components/ProductModal";
 import MetaPixel from "@/components/MetaPixel";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://emoura.vercel.app"),
+  metadataBase: new URL("https://emouraa.com"),
   title: "Emoura | منتجات عناية طبيعية",
   description:
     "Emoura - منتجات عناية طبيعية 100٪ مناسبة لجميع الفئات العمرية، توصيل لكل محافظات مصر.",

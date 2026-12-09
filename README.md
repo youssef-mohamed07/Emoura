@@ -27,4 +27,4 @@ The dev server starts on http://localhost:3000.
 
 ## Deploy
 
-Live on Vercel at https://emoura.vercel.app — pushing to `main` deploys to production. Env vars from `next-app/.env.example` are set in the Vercel project settings.
+Live at https://emouraa.com (Vercel project `emoura` on the `youssef-86db` team; domain registered at Hostinger with an A record + `www` CNAME pointing to Vercel). Pushing to `main` deploys to production. Env vars from `next-app/.env.example` are set in the Vercel project settings.
